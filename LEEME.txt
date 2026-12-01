@@ -1,0 +1,28 @@
+EL ARTISTA — Presentación web
+
+ARCHIVOS
+- index.html: estructura y contenido de las diapositivas.
+- styles.css: diseño visual y adaptación a móvil.
+- script.js: navegación tipo diapositivas.
+
+IMÁGENES
+Crea una carpeta llamada "images" junto a index.html y guarda allí las imágenes con estos nombres exactos:
+- logo-toulouse-lautrec.png
+- renzo-nino-dibujando.png
+- renzo-nino-pintando.png
+- renzo-nino-dibujando-2.png
+- renzo-modelo.png
+- roberto-modelo.png
+- habitacion-renzo.png
+
+Puedes reemplazar los archivos por tus imágenes reales manteniendo los nombres, o cambiar las rutas en index.html.
+
+USO
+Abre index.html en tu navegador.
+- Rueda del mouse: siguiente/anterior diapositiva.
+- Flechas arriba/abajo o izquierda/derecha: navegar.
+- Botones laterales: navegar.
+- En móvil: deslizar hacia arriba o abajo.
+
+NOTA
+Las imágenes no están incluidas porque sus archivos originales no fueron adjuntados. Las rutas son tentativas y están preparadas para que coloques tus recursos.

@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap');
+
+:root {
+  --paper: #f8f7f5;
+  --ink: #080808;
+  --muted: #4b4947;
+  --beige: #efdfd1;
+  --beige-deep: #e8cdb9;
+  --blue-grey: #cbd3dc;
+  --slide-pad-x: clamp(28px, 8.8vw, 120px);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Barlow', Arial, sans-serif;
+}
+.presentation { position: relative; width: 100%; height: 100svh; overflow: hidden; background: var(--paper); }
+.page {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  padding: clamp(28px, 5.5vh, 64px) var(--slide-pad-x);
+  display: flex; flex-direction: column; justify-content: center;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(3.5%);
+  transition: opacity .65s ease, transform .75s cubic-bezier(.2,.7,.2,1), visibility .65s;
+  overflow: hidden;
+}
+.page.visible {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0);
+}
+.page::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  width: 46vw; height: 25vh; right: -7vw; bottom: 8vh;
+  background: var(--beige); opacity: .58;
+  border-radius: 48% 52% 37% 63% / 44% 42% 58% 56%;
+  transform: rotate(-13deg);
+}
+.page > * { position: relative; z-index: 1; }
+h1, h2, p, figure { margin-top: 0; }
+h1, h2, .author, .eyebrow, .school strong, .contact strong, figcaption {
+  font-family: 'Barlow Condensed', Impact, sans-serif;
+}
+h2 {
+  font-size: clamp(3.1rem, 6.2vw, 6.2rem);
+  line-height: .9; letter-spacing: -.035em; font-weight: 800;
+  margin: 0 0 clamp(22px, 4vh, 42px);
+}
+.body-copy {
+  max-width: 660px; font-size: clamp(1rem, 1.55vw, 1.45rem);
+  line-height: 1.42; color: #282624; margin: 0 0 1.05em;
+}
+.eyebrow { font-size: .9rem; font-weight: 700; letter-spacing: .18em; color: #77716c; margin-bottom: 18px; }
+.topbar { position: absolute; top: 6.5vh; left: var(--slide-pad-x); right: var(--slide-pad-x); display: flex; justify-content: space-between; align-items: flex-start; }
+.school, .contact { display: flex; flex-direction: column; gap: 8px; font-size: .88rem; }
+.school-logo { width: 112px; height: 112px; object-fit: contain; margin-top: 3px; }
+.contact { text-align: right; color: #333; }
+.contact a { color: inherit; text-decoration: none; }
+.cover-title { margin-top: 20vh; width: 100%; }
+.short-rule { display: block; width: 86px; height: 7px; background: var(--ink); margin-bottom: 5vh; }
+.title-line { display: flex; align-items: center; gap: clamp(16px, 3vw, 38px); }
+.cover-title h1 { font-size: clamp(5rem, 12vw, 11rem); line-height: .82; letter-spacing: -.045em; margin: 0; font-weight: 900; }
+.palette { font-size: clamp(3rem, 6vw, 5.8rem); }
+.author { font-size: clamp(1rem, 1.8vw, 1.55rem); letter-spacing: .35em; font-weight: 500; margin: 18px 0 0; }
+.slide-content { width: 100%; height: 100%; display: grid; align-items: center; gap: clamp(28px, 5vw, 76px); }
+.two-columns { grid-template-columns: minmax(0, 1.12fr) minmax(260px, .88fr); }
+.copy { position: relative; z-index: 2; }
+.copy h2 { margin-bottom: 26px; }
+.copy .body-copy { max-width: 660px; }
+.art-frame { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 0; }
+.art-frame img { max-width: 100%; max-height: 67vh; width: 100%; height: 100%; object-fit: contain; }
+.synopsis-art { background: rgba(255,255,255,.72); padding: 10px; }
+.synopsis-art img { max-height: 65vh; }
+.stacked-copy h2:not(:first-child) { margin-top: clamp(24px, 4vh, 44px); }
+.stacked-copy .subheading { font-size: clamp(2.7rem, 5vw, 4.8rem); }
+.lead { font-size: clamp(1.2rem, 2vw, 1.8rem); }
+.logline-art img { max-height: 65vh; }
+.floating-brush { position: absolute; right: 35%; top: 4%; font-size: clamp(2rem, 5vw, 4.5rem); transform: rotate(-28deg); }
+.style-art { background: rgba(255,255,255,.76); }
+.style-art img { max-height: 66vh; }
+.character-layout { grid-template-columns: minmax(250px, .85fr) minmax(360px, 1.15fr); }
+.character-description { max-width: 520px; }
+.character-sheet, .environment-art { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; }
+.character-sheet img { width: 100%; height: 62vh; object-fit: contain; }
+figcaption { font-size: clamp(1.3rem, 2.4vw, 2.2rem); font-weight: 700; letter-spacing: .04em; margin-top: 12px; text-align: center; }
+.environment-layout { grid-template-columns: minmax(250px, .75fr) minmax(360px, 1.25fr); }
+.environment-art img { width: 100%; height: 65vh; object-fit: contain; }
+.visual-layout { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+.visual-layout h2 { margin-bottom: 25px; }
+.visual-gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; width: 100%; align-items: end; }
+.visual-gallery figure { margin: 0; min-width: 0; }
+.visual-gallery img { width: 100%; height: 43vh; object-fit: contain; background: rgba(255,255,255,.55); }
+.page-ending { align-items: flex-start; justify-content: center; }
+.page-ending h2 { font-size: clamp(5rem, 12vw, 10rem); margin: 0; }
+.page-ending .author { margin: 18px 0 42px; }
+.portfolio-link { color: var(--ink); text-decoration: none; font-weight: 700; letter-spacing: .12em; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+.slide-number { position: absolute !important; bottom: 28px; left: var(--slide-pad-x); z-index: 5; font-size: .75rem; letter-spacing: .15em; color: #77716c; }
+.slide-nav { position: fixed; z-index: 20; right: 24px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 13px; }
+.nav-arrow { width: 36px; height: 36px; border: 1px solid #bdb6af; border-radius: 50%; background: rgba(248,247,245,.88); color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+.nav-dots { display: flex; flex-direction: column; gap: 9px; }
+.nav-dot { width: 7px; height: 7px; border: 0; padding: 0; border-radius: 50%; background: #c9c2bb; cursor: pointer; transition: transform .2s, background .2s; }
+.nav-dot.active { background: #111; transform: scale(1.55); }
+.progress-track { position: fixed; z-index: 30; left: 0; bottom: 0; width: 100%; height: 3px; background: rgba(0,0,0,.07); }
+.progress-track span { display: block; height: 100%; width: 11.11%; background: #111; transition: width .55s ease; }
+
+@media (max-width: 760px) {
+  :root { --slide-pad-x: 26px; }
+  .page { padding-top: 28px; padding-bottom: 48px; }
+  .topbar { top: 24px; }
+  .school-logo { width: 65px; height: 65px; }
+  .school, .contact { font-size: .68rem; }
+  .cover-title { margin-top: 27vh; }
+  .cover-title h1 { font-size: clamp(4.2rem, 17vw, 7rem); }
+  .palette { font-size: 2.5rem; }
+  .short-rule { margin-bottom: 4vh; }
+  .author { letter-spacing: .2em; }
+  .two-columns, .character-layout, .environment-layout { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 12px; align-content: center; }
+  h2 { font-size: clamp(2.7rem, 11vw, 4.3rem); margin-bottom: 16px; }
+  .body-copy { font-size: clamp(.88rem, 3.4vw, 1.05rem); line-height: 1.34; margin-bottom: .65em; }
+  .copy h2:not(:first-child) { margin-top: 15px; }
+  .art-frame img { max-height: 34vh; }
+  .synopsis-art img, .logline-art img, .style-art img { max-height: 33vh; }
+  .stacked-copy .subheading { font-size: clamp(2.3rem, 9vw, 3.3rem); }
+  .floating-brush { display: none; }
+  .character-sheet img, .environment-art img { height: 37vh; }
+  .character-sheet figcaption, figcaption { font-size: 1.2rem; }
+  .visual-layout { gap: 10px; }
+  .visual-gallery { gap: 8px; }
+  .visual-gallery img { height: 34vh; }
+  .slide-nav { right: 9px; gap: 8px; }
+  .nav-arrow { width: 29px; height: 29px; }
+  .nav-dots { gap: 7px; }
+  .nav-dot { width: 5px; height: 5px; }
+  .slide-number { bottom: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
